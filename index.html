@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreas & Putri</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+  body{background:#E8EDE6;color:#3A4A3A;text-align:center}
+  .cover{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.55)),url('photo-andreas-putri.jpg');background-size:cover;background-position:center;color:white}
+  .cover h1{font-size:44px;margin:10px 0;line-height:1.1}
+  .cover p{letter-spacing:3px}
+  .tamu-box{background:rgba(255,255,255,0.9);color:#3A4A3A;padding:15px 20px;border-radius:12px;margin-top:20px}
+  .btn{background:#5A725A;color:white;padding:12px 28px;border:none;border-radius:30px;margin-top:20px;cursor:pointer;font-size:16px}
+  .btn-musik{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:#5A725A;color:white;border:none;font-size:20px;cursor:pointer;z-index:99}
+  .section{padding:40px 20px;max-width:600px;margin:auto}
+  .card{background:white;padding:25px;border-radius:15px;margin:15px 0;box-shadow:0 5px 15px rgba(0,0,0,0.08)}
+  .foto-galeri{width:100%;border-radius:15px;margin-top:10px}
+  input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+  #countdown{font-size:22px;font-weight:bold;margin:15px 0}
+  a{color:#5A725A;font-weight:bold}
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+  <source src="music-andreas-putri.mp3" type="audio/mpeg">
+</audio>
+<button class="btn-musik" id="tombolMusik" onclick="toggleMusik()">🎵</button>
+
+<div class="cover">
+  <p>THE WEDDING OF</p>
+  <h1>Andreas<br>&<br>Putri</h1>
+  <p>01 . 01 . 2027 | Stadion GBK</p>
+  <div class="tamu-box">
+    <p style="font-size:12px;letter-spacing:2px">KEPADA YTH. BAPAK / IBU / SAUDARA/I</p>
+    <p id="namaTamu" style="font-size:22px;font-weight:bold">Tamu Undangan</p>
+    <p style="font-size:12px;margin-top:5px">Kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+  </div>
+  <button class="btn" onclick="bukaUndangan()">Buka Undangan</button>
+</div>
+
+<div class="section" id="acara">
+  <h2>Menuju Hari Bahagia</h2>
+  <div id="countdown">Loading...</div>
+  <img src="photo-andreas-putri.jpg" class="foto-galeri">
+  <p style="margin-top:10px;font-style:italic">"Dari penonton story, jadi pasangan sehidup semati."</p>
+  <div class="card">
+    <h3>Akad Nikah</h3>
+    <p>Jumat, 1 Januari 2027<br>09.00 - 11.00 WIB<br>Stadion GBK, Jakarta</p>
+    <a href="https://maps.google.com/?q=Stadion+GBK+Jakarta" target="_blank">Lihat Maps</a>
+  </div>
+  <div class="card">
+    <h3>Resepsi</h3>
+    <p>Jumat, 1 Januari 2027<br>12.00 - 14.00 WIB<br>Stadion GBK, Jakarta</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>RSVP</h2>
+  <div class="card">
+    <input type="text" id="inputNama" placeholder="Nama Kamu">
+    <select><option>Hadir</option><option>Berhalangan</option></select>
+    <textarea placeholder="Ucapan untuk Andreas & Putri..."></textarea>
+    <button class="btn" onclick="alert('Terima kasih! RSVP kamu sudah terkirim.')">Kirim RSVP</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Amplop Digital</h2>
+  <div class="card">
+    <p><b>BCA</b><br>012345678<br>a.n Andreas & Putri</p>
+    <button class="btn" onclick="navigator.clipboard.writeText('012345678');alert('Nomor rekening disalin!')">Salin Nomor</button>
+  </div>
+  <p style="margin-top:20px;font-size:13px">Merupakan suatu kehormatan bagi kami jika Anda berkenan hadir.<br><b>Andreas & Putri</b></p>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+let tamu = params.get('to');
+if(tamu){
+  tamu = tamu.replace(/\+/g,' ');
+  document.getElementById('namaTamu').innerText = tamu;
+  document.getElementById('inputNama').value = tamu;
+}
+let isPlaying = false;
+const musik = document.getElementById('musik');
+function bukaUndangan(){
+  document.getElementById('acara').scrollIntoView({behavior:'smooth'});
+  musik.play(); isPlaying = true;
+  document.getElementById('tombolMusik').innerHTML = '⏸️';
+}
+function toggleMusik(){
+  if(isPlaying){ musik.pause(); isPlaying=false; document.getElementById('tombolMusik').innerHTML='🎵'; }
+  else{ musik.play(); isPlaying=true; document.getElementById('tombolMusik').innerHTML='⏸️'; }
+}
+const target = new Date("Jan 1, 2027 09:00:00").getTime();
+setInterval(()=>{
+  const now = new Date().getTime();
+  const selisih = target - now;
+  const hari = Math.floor(selisih/(1000*60*60*24));
+  const jam = Math.floor((selisih%(1000*60*60*24))/(1000*60*60));
+  const menit = Math.floor((selisih%(1000*60*60))/(1000*60));
+  const detik = Math.floor((selisih%(1000*60))/1000);
+  document.getElementById("countdown").innerHTML = hari+" Hari : "+jam+" Jam : "+menit+" Menit : "+detik+" Detik";
+},1000);
+</script>
+</body>
+</html>
